@@ -1,0 +1,230 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #10121b;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+.app {
+    max-width: 1100px;
+    margin: auto;
+    padding: 45px 25px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+header h1 {
+    font-size: 32px;
+    letter-spacing: -1px;
+}
+
+header p {
+    color: #9296aa;
+    margin-top: 8px;
+}
+
+.version {
+    color: #a78bfa;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.calculator {
+    max-width: 700px;
+    margin: auto;
+    padding: 28px;
+    background: #1b1e2b;
+    border: 1px solid #303447;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px #00000055;
+}
+
+.top-bar,
+.history-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.top-bar span,
+.history-heading span {
+    color: #9296aa;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.mode {
+    padding: 8px 15px;
+    background: #292d3d;
+    border: none;
+    color: #a0a4b8;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.mode.active {
+    background: #7555e8;
+    color: white;
+}
+
+.display {
+    background: #111420;
+    border: 1px solid #303447;
+    border-radius: 12px;
+    padding: 22px;
+    margin: 22px 0;
+    text-align: right;
+    min-width: 0;
+}
+
+#expression {
+    color: #9296aa;
+    font-size: 16px;
+    min-height: 24px;
+    overflow-wrap: anywhere;
+}
+
+#result {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    text-align: right;
+    font-size: clamp(28px, 6vw, 38px);
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 11px;
+}
+
+.keypad button {
+    min-height: 62px;
+    border: 1px solid #35394b;
+    border-radius: 10px;
+    background: #272b3b;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.keypad button:hover {
+    transform: translateY(-2px);
+    background: #383d52;
+}
+
+.keypad button:active {
+    transform: scale(0.96);
+}
+
+.keypad .function {
+    color: #b6a2ff;
+    background: #25243a;
+}
+
+.keypad .operator {
+    color: #bcaaff;
+    background: #302a4b;
+}
+
+.keypad .action {
+    color: #ff8b9a;
+    background: #3a2734;
+}
+
+.keypad .equals {
+    background: linear-gradient(135deg, #7957ed, #536ce9);
+    border: none;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.keypad .zero {
+    grid-column: span 1;
+}
+
+.history {
+    margin-top: 30px;
+    border-top: 1px solid #303447;
+    padding-top: 22px;
+}
+
+.history-heading button {
+    border: none;
+    background: transparent;
+    color: #a78bfa;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 12px 4px;
+    border-bottom: 1px solid #303447;
+    color: #c4c6d3;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.history-item strong {
+    color: #a78bfa;
+}
+
+.empty {
+    color: #777d91;
+    font-size: 13px;
+    padding-top: 18px;
+}
+
+footer {
+    text-align: center;
+    color: #70758a;
+    font-size: 12px;
+    margin-top: 30px;
+}
+
+@media (max-width: 600px) {
+    .app {
+        padding: 25px 12px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    .version {
+        display: none;
+    }
+
+    .calculator {
+        padding: 16px;
+    }
+
+    .keypad {
+        gap: 7px;
+    }
+
+    .keypad button {
+        min-height: 53px;
+        font-size: 15px;
+    }
+}
