@@ -13,7 +13,7 @@ function calculate() {
         if (!expression) return;
 
         // Prevent unwanted characters
-        if (!/^[0-9+\-*/().%!a-zA-Z\s]+$/.test(expression)) {
+        if (!/^[0-9+\-*/().%!^a-zA-Z\s]+$/.test(expression)) {
             throw new Error("Invalid expression");
         }
 
