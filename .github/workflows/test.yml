@@ -1,0 +1,29 @@
+
+name: Calculator Tests
+
+# Run this workflow whenever code is pushed to main
+on:
+  push:
+    branches:
+      - main
+
+  # Also allow manual execution
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Test Calculator
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get project code
+        uses: actions/checkout@v4
+
+      - name: Check JavaScript syntax
+        run: node --check script.js
+
+      - name: Check HTML file
+        run: test -f index.html
+
+      - name: Check CSS file
+        run: test -f style.css
